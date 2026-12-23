@@ -39,6 +39,7 @@ void Octree::subdivideRecursive(OctreeNode* node, const std::vector<Triangle>& t
     // Basis 2: Voxel
     if (currentDepth == maxDepth) {
         totalVoxels++;
+        node->isVoxel = true;
         return; 
     }
 
@@ -78,7 +79,7 @@ void Octree::subdivideRecursive(OctreeNode* node, const std::vector<Triangle>& t
 void Octree::extractVoxelsRecursive(OctreeNode* node, std::vector<AABB>& outVoxels, int currentDepth) {
     if (node == nullptr) return;
 
-    if (node->isLeaf && currentDepth == maxDepth) {
+    if (node->isVoxel) {
         outVoxels.push_back(node->boundingBox);
     } else if (!node->isLeaf) {
         for (int i = 0; i < 8; ++i) {

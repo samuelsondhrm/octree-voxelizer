@@ -7,9 +7,10 @@
 struct OctreeNode {
     AABB boundingBox;
     bool isLeaf;
+    bool isVoxel;
     std::unique_ptr<OctreeNode> children[8];
 
-    OctreeNode(const AABB& box) : boundingBox(box), isLeaf(true) {}
+    OctreeNode(const AABB& box) : boundingBox(box), isLeaf(true), isVoxel(false) {}
 };
 
 class Octree {
